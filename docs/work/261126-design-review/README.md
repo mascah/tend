@@ -66,13 +66,15 @@ keyborg has no ruleset yet.
   kept beside the record.
 - 14.3 sketches the record and predates those four.
 
-**Thread 2, runtime environments: decided** (15.1)
+**Thread 2, runtime environments: decided** (15.1, amended 2026-11-29)
 
 - One runtime class: a machine whose disk persists (laptop, the mini, or a
   Linux VM). Hosted CI runs gates, not agents. Anthropic cloud sessions
   are parked.
-- Agents run headless, and Tend's correctness needs no multiplexer. A
-  multiplexer stays as an optional view, designed in thread 5.
+- Agents run headless by default, and Tend's correctness needs no
+  multiplexer. Amended 2026-11-29: Herdr and rex stay as a transport the
+  person running Tend can choose, and a decision can be answered at the
+  runner as well as on GitHub (15.1).
 
 **Thread 3, authorization: decided in its main lines** (18.6; 18.7 lists
 what is left)
