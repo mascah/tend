@@ -119,6 +119,18 @@ what tend would do next without doing it.
   <repo> issue-<n>` and the `tend-build` label, giving up building in
   repositories without Grove, the owner answered "yes".
 - **No migration.** The owner: "yes".
+- **Accepted from a review on 2026-11-29 (the owner: "ok"):**
+  - A rebuilt record takes the target's flow as it then is and holds every
+    limited step as used, so a lost run folder leads to no extra repair.
+    The review proposed publishing the record with the pull request;
+    this is smaller.
+  - A verdict tend accepted that no longer has its hash stops for a
+    person, where the review spec had the head reviewed again, and a stuck
+    repair is asked again by answering its decision, where it said to
+    delete `repair-asked`.
+  - A ledger push that origin refuses because the branch moved is tried
+    again and is not a refusal that stops for a person.
+  - "New work starts from origin's target" covers new attempts only.
 
 ## Open questions
 

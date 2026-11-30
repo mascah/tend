@@ -70,8 +70,9 @@ second time.
 
 ### Requirement: What may be claimed
 
-The system shall claim a piece only if, at the commit of the target it
-fetched, Grove gives it as approved and waiting on nothing, and for a cycle
+The system shall claim a piece only if, at a commit of the target it
+fetched after it read the ledger, Grove gives it as approved and waiting on
+nothing, and for a cycle
 as planned against changes that have not moved since; no attempt in flight
 names the piece or one of its changes; and none of its changes names a
 file, or holds a change spec for a capability, that a change of an attempt
@@ -108,6 +109,14 @@ first of these that fails and what it waits on.
 - WHEN the owner runs `tend <repo> <B's ID>`
 - THEN tend exits 3 saying B shares the capability `intake` with A
 
+#### Scenario: The piece landed while tend was starting
+
+- GIVEN change A's attempt, whose pull request GitHub merges, and which
+  another tend releases, after this tend last fetched the target
+- WHEN this tend runs on A
+- THEN it reads the ledger, fetches the target after that, finds A
+  archived there, and claims nothing
+
 #### Scenario: The plan of a change in flight is amended on the target
 
 - GIVEN change A claimed while its task named `a.txt`, after which the
@@ -119,9 +128,14 @@ first of these that fails and what it waits on.
 ### Requirement: An attempt that ends is released
 
 When the system finds, on any run or pass of `tend watch` as it tidies, an
-attempt in flight on this runner whose pull request is merged or closed or
-whose changes the target holds archived, or when a person runs `tend release <repo> <attempt ID>`, it shall add one
-release record naming the attempt and why it ended; an attempt that stopped
+attempt in flight, whichever runner claimed it, whose pull request, the one
+from its branch `grove/<attempt ID>`, is merged or closed or whose changes
+the target holds archived, or when a person runs `tend release <repo>
+<attempt ID>`, it shall add one release record naming the attempt and why
+it ended, tidying only worktrees of its own; `tend release` shall refuse,
+changing nothing and exiting 3, an attempt whose pull request is open,
+saying that closing it releases the attempt, and one of this runner's that
+a tend holds the lock of or whose agent is working; an attempt that stopped
 for a person shall stay in flight; a released attempt shall reserve nothing
 and never be carried on, a later run on its piece claiming a new attempt;
 `tend watch` shall start by itself no piece whose newest attempt was
@@ -153,6 +167,28 @@ in flight for shall change nothing, say so and exit 3.
 - THEN the ledger holds a release naming it as released by a person, tend
   exits 0, and a run on its piece claims a new attempt
 
+#### Scenario: Merged while its runner was away
+
+- GIVEN an attempt another host claimed, whose pull request is merged, and
+  approved change B that shares `a.txt` with its change
+- WHEN the owner runs `tend <repo> <B's ID>` on this runner
+- THEN the ledger holds a release naming that attempt as merged, B is
+  claimed, and this runner removed no worktree for the other's attempt
+
+#### Scenario: Released with its pull request open
+
+- GIVEN a published attempt whose pull request is open
+- WHEN a person runs `tend release <repo> <attempt ID>`
+- THEN tend exits 3 saying that closing the pull request releases the
+  attempt, and the ledger is as it was
+
+#### Scenario: Released under a running tend
+
+- GIVEN an attempt whose tend is waiting for its implementer
+- WHEN a person runs `tend release <repo> <attempt ID>`
+- THEN tend exits 3 saying a tend is on the attempt, and the ledger is as
+  it was
+
 #### Scenario: An attempt that waits for a person
 
 - GIVEN an attempt whose `status` says `needs-you`
@@ -170,9 +206,20 @@ in flight for shall change nothing, say so and exit 3.
 ### Requirement: tend reads Grove at a commit and moves no branch it did not make
 
 The system shall read what Grove holds at the commit of the target it
-fetched from origin, naming that commit to Grove, and shall never move,
+fetched from origin, naming that commit to Grove, to decide what may be
+claimed and whether a piece is done; for an attempt in flight it shall name
+the attempt's claim commit, in its own reads of the attempt's changes and
+to each agent it starts in the attempt; and it shall never move,
 fast-forward, check out or reset the repository's local target, or any
 branch or worktree it did not make.
+
+#### Scenario: An attempt builds what it claimed
+
+- GIVEN change A claimed while its task named `a.txt`, after which the
+  target's copy of A's tasks names `b.txt` instead
+- WHEN tend carries on A's attempt and prompts its implementer
+- THEN the implementer's session reads Grove at the claim's commit, where
+  A's task names `a.txt`
 
 #### Scenario: The owner's uncommitted edit on the target
 
@@ -239,8 +286,9 @@ claim in the ledger and no worktree or branch it made for the claim.
 
 When tend runs on a Grove cycle, the system shall carry on the attempt in
 flight for the cycle that this runner's run folders hold, making its
-worktree again from origin's copy of its branch, or from the claim's commit
-where origin has none, if the worktree is gone; and otherwise claim the
+worktree again if it is gone, on the attempt's local branch as it is where
+the repository still holds it, else from origin's copy of the branch, else
+from the claim's commit; and otherwise claim the
 cycle as "A claim is recorded before anything it leads to" says, stopping
 for a person if the claim is refused; with or without origin. It shall run
 no `grove claim` and make no temporary branch.
@@ -258,6 +306,13 @@ no `grove claim` and make no temporary branch.
 - GIVEN a repository with no remote, where tend claimed the cycle and stopped
 - WHEN the owner runs tend on the cycle again
 - THEN it carries on the same attempt and exits 0
+
+#### Scenario: The worktree is gone and its branch is not
+
+- GIVEN an attempt whose local branch holds a commit not yet pushed, and
+  whose worktree's folder was deleted
+- WHEN the owner runs tend on the cycle again
+- THEN the worktree made again has that commit as its head
 
 #### Scenario: No temporary branch
 

@@ -44,7 +44,8 @@ Files:
 - `testdata/bin/gh`
 
 Interfaces: `approved` reads the pull request's review decision.
-`approvedOn` is removed. `writer` stays, used by `requested` only.
+`approvedOn` and `markDraft` are removed. `writer` stays, used by
+`requested` only. `preflight` reads each account `gh` holds.
 
 Acceptance:
 - Each scenario of the publication change spec's "A review for each
@@ -54,6 +55,8 @@ Acceptance:
   outcome of publishing" passes as a test.
 - Each scenario of the watch-and-status change spec's "Watch runs an
   approved attempt again" passes as a test.
+- Each scenario of the credentials change spec's "Watch refuses a runner
+  that holds an administrator's token" passes as a test.
 - The maintained publication spec's "Requested changes are acted on once"
   scenarios still pass.
 - What GitHub's review decision reads where the target requires no
@@ -119,6 +122,13 @@ Acceptance:
   allowed, squash only, squash commits taking the pull request's title and
   description, and Actions not allowed to approve pull requests where
   nothing needs it.
+- It says every check whose failure must hold a merge back is required
+  in the ruleset, since GitHub merges once the required ones pass.
+- `guide/setup.md` and the README say a machine that runs `tend watch`
+  signs in to `gh` as the publishing account alone, that `tend watch`
+  refuses otherwise, and that the owner's account beside it is for a
+  machine a person is at; neither says to sign the bot in beside the
+  owner's account without saying so.
 - It says an approval survives a clean merge of the target into the head,
   where it said the opposite.
 - It says the ruleset must stop requiring `tend/review` when a repository

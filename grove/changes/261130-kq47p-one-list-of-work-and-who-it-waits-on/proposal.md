@@ -86,6 +86,16 @@ that make the join possible.
 - **Each `Found:` line is filed as an unlabelled issue when the pull
   request opens.** "yes to all". Given up, as the question said: issues
   the owner did not ask for, which wait for a label.
+- **Accepted from a review on 2026-11-29 (the owner: "ok"):**
+  - "Waiting for you" also holds an approved pull request that nothing
+    will merge, a run the owner left, and a request whose proposal was
+    closed unmerged, so that no item is without a heading.
+  - A pull request says `Closes #n` only when no other open change names
+    the request, and `Refs #n` otherwise, so a request split across
+    changes closes with the last.
+  - An item is done once its changes are archived, whether or not GitHub
+    closed the issue: GitHub closes one only at a merge into the default
+    branch, with closing from pull requests left on.
 
 ## Open questions
 

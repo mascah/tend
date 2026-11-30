@@ -57,6 +57,9 @@ GitHub, which the owner sets, and tend only asks GitHub to merge.
 - Removing the `tend/review` status on proposal pull requests.
 - `tend watch` running again an attempt that waited at `land` for an
   approval.
+- `tend watch` refusing to start on a runner where `gh` holds a token of
+  an account that administers the repository.
+- `publish` no longer making a failed head's pull request a draft.
 - The guides, the README and tend's own flow file where this makes them
   false, and the ruleset in `guide/setup.md`.
 
@@ -99,6 +102,21 @@ GitHub, which the owner sets, and tend only asks GitHub to merge.
 - **No migration.** Asked whether attempts begun under tend 0.7 are
   finished or closed first, with no migration, the owner answered "yes".
 
+- **The runner holds the publishing account's credential alone, and
+  `tend watch` refuses when `gh` holds a token that administers the
+  repository.** Section 18.4, item 2, which section 18.6, item 1, accepts.
+  The first draft of this change left it out; a review on 2026-11-29 found
+  that, and the owner answered "ok", adding: "I am not worried about
+  backwards compatability with tend if that matters, I'm currently the
+  only person using it." Reason: an agent that can read an administrator's
+  token can approve or bypass, whatever the rule says.
+- **Accepted from that review (the owner: "ok"):** only the target's rules
+  hold a merge back, so a check that must block is required there; a
+  candidate behind the target and not approved is asked of GitHub without
+  the target merged in; and tend makes no pull request a draft, since a
+  draft cannot merge once approved (`markDraft` in `publication.go` at
+  88f3c73).
+
 ## Open questions
 
 None must be answered before review. Each has a recommended answer that
@@ -138,7 +156,8 @@ the change specs and tasks follow.
 
 ## Related documents
 
-- Requirements: [landing](specs/landing/spec.md),
+- Requirements: [specs/credentials/spec.md](specs/credentials/spec.md),
+  [landing](specs/landing/spec.md),
   [publication](specs/publication/spec.md), [flows](specs/flows/spec.md),
   [intake](specs/intake/spec.md),
   [watch-and-status](specs/watch-and-status/spec.md)

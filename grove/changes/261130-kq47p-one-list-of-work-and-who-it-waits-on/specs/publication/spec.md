@@ -45,9 +45,11 @@ filed, on that head or a later one.
 When the branch has no pull request on GitHub in any state, the system shall
 have the implementer write the squash commit message for the head to
 `message-<head>` in the run folder, once per head, ending with the work
-item's line (`Grove: <change ids>` for a cycle) and then a line `Closes
-#<n>` for each issue of the repository that the attempt's changes name
-under `requests`, and open one pull request onto the target, titled by the
+item's line (`Grove: <change ids>` for a cycle) and then, for each issue
+of the repository that the attempt's changes name under `requests`, a line
+`Closes #<n>`, or `Refs #<n>` where a change outside the attempt, not
+archived on the target, names it too, and open one pull request onto the
+target, titled by the
 message's subject and described by its body; it shall look the pull request
 up on GitHub on every run, never from memory, and never open a second.
 
@@ -65,7 +67,16 @@ up on GitHub on every run, never from memory, and never open a second.
 - WHEN tend publishes its reviewed head
 - THEN the pull request's description ends `Grove: <change id>` and `Closes
   #3`, with no closing line for the Jira issue; and once the pull request
-  is merged, issue #3 is closed
+  is merged into the repository's default branch, where GitHub closes
+  issues from pull requests, issue #3 is closed
+
+#### Scenario: Another change names the same request
+
+- GIVEN approved changes A and B, in no cycle, that both name issue #5,
+  neither archived
+- WHEN tend publishes A's reviewed head, and later, with A archived on the
+  target, B's
+- THEN A's description ends `Refs #5` and B's ends `Closes #5`
 
 #### Scenario: GitHub opened it but tend never heard back
 

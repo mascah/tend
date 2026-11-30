@@ -44,10 +44,11 @@ the merge.
 
 ### Requirement: GitHub merges the pull request
 
-When a flow reaches `land` with such a pull request whose head holds the
-target's tip, the system shall ask GitHub once, as the publishing account,
-to squash-merge the pull request at exactly that head as soon as the
-target's rules are met, which merges it at once where they already are,
+When a flow reaches `land` with such a pull request, the system shall
+first merge the target in where the head lacks the target's tip and GitHub
+reports no approval missing, then ask GitHub once, as the publishing
+account, to squash-merge the pull request at exactly its head as soon as
+the target's rules are met, which merges it at once where they already are,
 giving no commit subject or body of its own; it shall then wait for GitHub
 to report the pull request merged and give `ok`, `status` saying the pull
 request landed; if the target moves first, it shall begin again from
@@ -95,6 +96,15 @@ the target requires, then the system shall leave its request to merge in
 place, merge the target into that candidate for no one, give up its turn to
 land, and exit 0 with `status` saying the pull request waits for a person's
 approval and that GitHub merges it then.
+
+#### Scenario: Behind the target and not approved
+
+- GIVEN a target whose rule requires an approving review and the branch up
+  to date, and a candidate with no approval whose head lacks the target's
+  tip
+- WHEN tend reaches `land`
+- THEN tend asks GitHub to merge the pull request, merges no target into
+  it, and exits 0 saying it waits for an approval
 
 #### Scenario: An autonomous flow under a rule that requires approval
 
@@ -157,22 +167,33 @@ checks' names and links for its prompt; and if GitHub reports no check on
 the head, or one is still unfinished when the wait ends, or every check
 passed and GitHub has neither merged the pull request nor reported an
 approval missing when the wait ends, it shall stop for a person saying so.
+What holds a merge back is the target's rules alone: a pull request GitHub
+merged while a check the target does not require failed shall give `ok`.
 
 #### Scenario: A check fails on the merged head
 
-- GIVEN a candidate into which `land` merged the target, a check that then
-  fails on the merge commit, and a flow that sends `failed` to a step
-  continuing the implementer
+- GIVEN a candidate into which `land` merged the target, a check the
+  target requires that then fails on the merge commit, and a flow that
+  sends `failed` to a step continuing the implementer
 - WHEN tend waits for GitHub to merge
 - THEN nothing is merged, that step's prompt names the failed check, and the
   head the implementer makes is reviewed before anything lands
 
 #### Scenario: A cancelled check
 
-- GIVEN a candidate on whose head one check passed and another was cancelled,
-  and a flow that sends `failed` to a step continuing the implementer
+- GIVEN a candidate on whose head one check passed and another, which the
+  target requires, was cancelled, and a flow that sends `failed` to a step
+  continuing the implementer
 - WHEN tend waits for GitHub to merge
 - THEN nothing is merged, and that step's prompt names the cancelled check
+
+#### Scenario: A check the target does not require
+
+- GIVEN an approved candidate whose head holds the target's tip, on which
+  the check the target requires passes and another check then fails
+- WHEN tend waits for GitHub to merge
+- THEN GitHub merges the pull request, `land` gives `ok`, and no step is
+  prompted for the failed check
 
 #### Scenario: A skipped check
 

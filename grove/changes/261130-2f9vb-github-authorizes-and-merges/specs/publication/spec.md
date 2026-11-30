@@ -17,7 +17,7 @@ do not fail the head, whether a failure was judged repairable or needs a
 person's decision, the implementer's reply to a requested change, and, on
 the head of a Grove cycle, what `grove review` says merging approves; it
 shall post no review twice; and it shall set no commit status for a
-verdict.
+verdict and make no pull request a draft.
 
 #### Scenario: A passing head
 
@@ -47,6 +47,13 @@ verdict.
 - THEN the failed head has its own review, saying tend repairs once, the
   repaired head has one review saying it passed, and neither has a status
   from the account
+
+#### Scenario: A failed head is not made a draft
+
+- GIVEN a head that failed review with `actionable` false
+- WHEN tend publishes it
+- THEN its pull request is open and not a draft, so that an approval the
+  target requires is all it lacks
 
 #### Scenario: A later commit that needs a decision
 

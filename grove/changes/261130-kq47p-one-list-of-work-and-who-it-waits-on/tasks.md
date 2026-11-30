@@ -90,5 +90,10 @@ Acceptance:
 - `guide/commands.md` gives `tend status [--json] <repo>...` and the JSON
   fields the spec names.
 - `guide/glossary.md` defines a work item.
+- `guide/concepts/publication.md` says GitHub closes a request only at a
+  merge into the repository's default branch, with closing issues from
+  pull requests left on, and that a request several changes name closes
+  with the last of them.
 - No guide or README sentence describes the per-kind headings this change
-  removes, or says a person closes a request after its change lands.
+  removes, or says a person closes a request after its change lands
+  without that condition.

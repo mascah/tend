@@ -91,6 +91,17 @@ and Grove's `claim` is no longer called.
   14.2, decision 1, of thread 1.
 - **No migration.** Asked on 2026-11-29, the owner answered "yes":
   attempts begun under tend 0.7 are finished or closed first.
+- **Accepted from a review on 2026-11-29 (the owner: "ok"):**
+  - tend reads the ledger before it fetches the target, so a piece
+    released as merged is never claimed from an older fetch.
+  - Any runner releases an attempt whose pull request is merged or closed
+    or whose changes are archived, so a runner that is away holds up no
+    one; each tidies only its own worktrees.
+  - `tend release` refuses an attempt whose pull request is open, or that
+    a tend or an agent on this runner is working on.
+  - An attempt's agents read Grove at its claim commit.
+  - A worktree made again keeps the attempt's local branch where it
+    exists.
 
 ## Open questions
 
@@ -101,7 +112,9 @@ None must be answered before review. The first blocks the build.
    names it with an environment variable instead: with
    `GROVE_AT=<commit>` every Grove command but `claim` reads at that
    commit, so tend sets it for its own reads and for each agent it
-   starts. The same proposal gives each task's `files`, each change's
+   starts: to the target's commit as just fetched when it decides what may
+   be claimed, and to an attempt's claim commit for that attempt's agents.
+   The same proposal gives each task's `files`, each change's
    `capabilities` and each cycle's `ready` in the JSON. Recommended: use
    them as proposed. T-02 and T-03 are blocked until a Grove release has
    them.

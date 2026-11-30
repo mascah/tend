@@ -60,8 +60,8 @@ Acceptance:
 - Each scenario of the attempts change spec's "A read that fails is tried
   again", "Exit statuses", "Run files stay out of the candidate" and "New
   work starts from origin's target" passes as a test.
-- The review change spec's "One repair" scenarios, and each scenario of
-  the publication change spec's two requirements, pass as tests.
+- Each scenario of the review change spec's three requirements, and of
+  the publication change spec's two requirements, passes as a test.
 - Tests of `decide` cover each action without starting a process.
 - Every scenario of the maintained attempts, flows, review, publication
   and landing specs that this change does not modify still passes, as

@@ -7,11 +7,15 @@ work: nothing here describes the target branch until the change is
 implemented and the maintained spec is reconciled.
 
 A work item is one piece of work in a repository, made of what refers to
-one another: an open request labelled `tend`; the change that names it
+one another: an open request labelled `tend`; each change that names it
 under `requests`, on the target or on an open proposal's head; the attempt
-in flight at that change or its cycle; their open pull requests; and the
-decision open for any of them. A change no request names, and a request no
-change names, is each an item alone.
+in flight at each such change or its cycle; their open pull requests; and
+the decision open for any of them. A change no request names, and a request
+no change names, is each an item alone. An item is done once the target
+holds every change it has archived, whether or not GitHub closed its
+request, or, having no change, once its request is closed. An item with
+several changes has one line, which names each and goes under the first
+heading that fits any of them.
 
 ## MODIFIED Requirements
 
@@ -21,8 +25,10 @@ When a person runs `tend status <repo>...` with one or more repositories
 and no work item, the system shall print one line for each work item of
 those repositories that is not done, under the first of these headings
 that fits it: "Waiting for you", for an open decision, a proposal's pull
-request to merge, or an implementation's pull request that lacks an
-approval the target requires or has changes requested that tend has left;
+request to merge, an implementation's pull request that lacks an approval
+the target requires, has changes requested that tend has left, or is
+approved with its checks passed where nothing will merge it, a run the
+owner answered to leave, or a request whose proposal was closed unmerged;
 "tend is on it", for a request to draft, a change tend would claim, or an
 attempt being worked on; "Waiting for GitHub", for a pull request whose
 checks run or that GitHub will merge; and "Waiting for other work", for a
@@ -64,6 +70,43 @@ giving what it can, store nothing, and exit 0.
 - WHEN a person runs `tend status <repo>`
 - THEN both are under "Waiting for you", the decision's line first, with
   its question and its issue
+
+#### Scenario: Approved, and nothing will merge it
+
+- GIVEN a repository with no flow file, and an attempt's pull request that
+  is approved with every check passed
+- WHEN a person runs `tend status <repo>`
+- THEN its item is under "Waiting for you", saying to merge the pull
+  request
+
+#### Scenario: A run the owner left
+
+- GIVEN an attempt whose decision the owner answered `leave`
+- WHEN a person runs `tend status <repo>`
+- THEN its item is under "Waiting for you", saying the owner left it and
+  that running tend on it or releasing it is theirs
+
+#### Scenario: A proposal closed unmerged
+
+- GIVEN issue #4, labelled `tend`, whose proposal's pull request was closed
+  unmerged
+- WHEN a person runs `tend status <repo>`
+- THEN #4 is under "Waiting for you", with the closed pull request's link,
+  and not under "tend is on it"
+
+#### Scenario: One request, two changes
+
+- GIVEN issue #5, named by approved changes A, which tend would claim, and
+  B, which waits on A
+- WHEN a person runs `tend status <repo>`
+- THEN there is one line for #5, naming A and B, under "tend is on it"
+
+#### Scenario: Merged where GitHub closes no issue
+
+- GIVEN a change archived on a target that is not the repository's default
+  branch, whose request #6 is therefore still open
+- WHEN a person runs `tend status <repo>`
+- THEN no line names the change or #6
 
 #### Scenario: A change that waits
 

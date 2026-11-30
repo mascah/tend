@@ -54,7 +54,9 @@ When a run of a published attempt finds no record, the system shall rebuild
 it from the attempt's branch on origin, its pull request with the reviews
 the publishing account posted, and its claim in the ledger, and carry on
 from there; it shall prompt no agent for a head the pull request shows
-reviewed, open no second pull request and post no second review.
+reviewed, open no second pull request and post no second review; and the
+rebuilt record shall take the flow and prompts the target then holds as
+the run's own and hold every step that has a limit as having used it.
 
 #### Scenario: The run folder is lost
 
@@ -63,6 +65,14 @@ reviewed, open no second pull request and post no second review.
 - WHEN the owner runs tend on its piece again
 - THEN standard error says the record was rebuilt, no agent is prompted,
   the pull request is the same one with its one review, and tend exits 0
+
+#### Scenario: A rebuilt record asks no further repair
+
+- GIVEN a published attempt under a flow whose `fix` has the limit 1, whose
+  run folder is deleted, and a check that then fails on its head
+- WHEN the owner runs tend on its piece again
+- THEN `fix` is not prompted, as for a step whose limit is used, and
+  `tend status` says the record was rebuilt
 
 #### Scenario: Lost before anything was published
 
@@ -80,7 +90,8 @@ all, the pause doubling from 15 seconds; and if it still fails, the system
 shall act on nothing, exit 5 saying what it could not read, change nothing
 in the record but that, and ask no person. A write GitHub refuses with a
 reason, as a push it rejects, is not such a failure and stops for a person
-with GitHub's reason.
+with GitHub's reason; but a push of the ledger that origin refuses because
+the branch moved is read and decided again, as "The claim ledger" says.
 
 #### Scenario: One failed read
 
@@ -162,11 +173,13 @@ candidate, so the candidate stays clean with no Git excludes.
 
 ### Requirement: New work starts from origin's target
 
-When an attempt needs a new worktree, the system shall start it from
+When tend claims a new attempt, the system shall start its worktree from
 `origin/<target>` after fetching the target from origin, or from the local
 target when the repository has no origin, where the target is the branch
 Grove names, and shall show the reviewer the diff from that same base; and
 if the fetch fails it shall exit as "A read that fails is tried again" says.
+A worktree made again for an attempt in flight starts as "Carry on the
+attempt or claim the cycle" says.
 
 #### Scenario: The local target is behind
 
