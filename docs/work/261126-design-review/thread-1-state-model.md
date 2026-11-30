@@ -63,6 +63,10 @@ Claude recommended from it.
 
 ### 14.2 Decisions (owner: yes to both)
 
+Amended on 2026-11-29 by 20.10: the claim ledger moves to Tend. Of the
+contract changes below and in 14.4, Grove keeps only "reads take a
+commit"; the rest are built in Tend.
+
 1. **Keep Grove and scope in Git; change the contract between Grove and
    Tend.** Approval as a merge is the only scope checkpoint GitHub enforces
    for free, and thread 3 depends on it. No Grove replacement, no shared

@@ -36,13 +36,20 @@ and [the autonomous direction](../261121-autonomous-direction/direction.md).
 
 ## Where each thread stands
 
-**Thread 1, the state model: decided** (14.2, amended by 14.4)
+**Built so far** (20.9): Tend 0.7.0 runs agents headless, retries a failed
+read, refuses a bot token with `workflow` scope, and asks the owner in a
+GitHub issue. It is a patch on the old core. The rewrite of 14.2, the
+Grove contract changes and Stage 1's changes to Tend are not built, and
+keyborg has no ruleset yet.
+
+**Thread 1, the state model: decided** (14.2, amended by 14.4 and 20.10)
 
 - Grove stays, with scope in Git. No Grove replacement, no shared store.
-- The contract between Grove and Tend changes. Reads take a commit. A
-  machine claim writes the ledger only and prints the record as JSON: no
-  branch made, no ref moved. Results are typed: claimed, refused with a
-  reason, failed. Needs amendments to Grove constitution rules 2 and 4.
+- The contract between Grove and Tend changes. Reads take a commit. The
+  claim ledger moves to Tend (20.10): a claim writes the ledger only, no
+  branch made, no ref moved, and its results are typed: claimed, refused
+  with a reason, failed. Grove loses `claim` and the gates of
+  constitution rule 10 that rest on it.
 - Tend keeps one record per run of a flow, build or propose: a local JSON
   file with one writer, replaced atomically, holding past-tense facts only
   Tend knows. Anything Git, GitHub, Grove or the agent can answer is
@@ -93,18 +100,16 @@ what is left)
 
 **Threads 5 to 9: not started.** Section 17 lists them.
 
-**Thread 10, work as a first-class thing: opened 2026-11-27, nothing
-decided** (start at 20.1)
+**Thread 10, work as a first-class thing: decided 2026-11-29** (20.10)
 
-- The owner raised moving "what needs to be done" out of Grove into a
-  third tool beside Tend and Grove, in the manner of Beads, and is open
-  to Dolt (20.1).
-- 20.2 to 20.5 hold the evidence: what "tasks" is in Grove today, what
-  would be gained, what stands in the way, and the stores compared.
-- 20.6 is Claude's view, which is opinion. 20.8 lists the open questions.
-- 20.7 says what it would touch in what is decided: if adopted it amends
-  14.2 and moves what 14.4 adds to the ledger, which is why its timing
-  depends on Tend's rewrite.
+- No third project, no new store, no Beads-like tool, no Dolt. The work
+  model is a read view inside Tend over GitHub, Grove and the ledger.
+- Requests and decisions stay GitHub issues. The task breakdown, the file
+  fence, `depends_on` and task status stay in Grove. Done is the merge.
+- The claim ledger moves from Grove to Tend, which amends 14.2.
+- The rewrite is next, with no run on keyborg first.
+- 20.2 to 20.5 and 20.9 hold the evidence. 20.6 is Claude's first view,
+  which 20.9 revises. 20.10 lists what the thread leaves open.
 
 ## 12. What the owner has said (2026-11-26)
 
@@ -147,10 +152,10 @@ decided** (start at 20.1)
 
 ## 17. How to continue
 
-Threads 1 and 2 are decided. Thread 3 is decided in its main lines
+Threads 1, 2 and 10 are decided. Thread 3 is decided in its main lines
 (18.6); 18.7 lists what is left of it. Thread 4 is open and its
 frame is set aside: 19.10 says what replaced it and what stands.
-Remaining, in order:
+The threads, in order:
 
 3. Authorization without Claude Approvals: what moves to GitHub rulesets
    and Actions, where a judged gate runs, whether `land` shrinks.
@@ -166,8 +171,8 @@ Remaining, in order:
    open questions).
 10. Work as a first-class thing: whether "what needs to be done" leaves
     Grove for a third tool, and where it is stored. Raised by the owner
-    on 2026-11-27 and opened the same day. Its place in this order is
-    not settled: 20.7 says why it bears on the rewrite of 14.2.
+    on 2026-11-27 and decided on 2026-11-29 (20.10).
 
-Thread 3 continues from 18.7, thread 4 from 19.10, thread 10 from 20.8.
-What to read first is at the top of this file.
+Thread 3 continues from 18.7 and thread 4 from 19.10. Thread 10 is
+decided; 20.10 lists what it leaves open. The rewrite of 14.2 is the
+next build. What to read first is at the top of this file.
