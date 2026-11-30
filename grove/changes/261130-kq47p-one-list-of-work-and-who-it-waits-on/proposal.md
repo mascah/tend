@@ -124,6 +124,6 @@ None must be answered before review. The first blocks part of the build.
 
 ## Related documents
 
-- Requirements: [watch-and-status](specs/watch-and-status/spec.md),
-  [intake](specs/intake/spec.md), [publication](specs/publication/spec.md)
+- Requirements: [work](specs/work/spec.md),
+  [watch-and-status](specs/watch-and-status/spec.md)
 - Tasks: [tasks.md](tasks.md)

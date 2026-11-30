@@ -13,8 +13,9 @@ Files:
 - `flows/prompts/follow.md`
 
 Acceptance:
-- Each scenario of the intake change spec's "Draft, commit and open the
-  proposal" passes as a test.
+- Each scenario of the work change spec's "A draft names its request"
+  passes as a test, and the maintained intake spec's "Draft, commit and
+  open the proposal" scenarios still pass.
 - The Grove release this was built against is recorded for the reviewer.
 
 ## T-02 — The pull request closes the requests its changes name
@@ -29,8 +30,10 @@ Files:
 - `flows/prompts/implement-grove.md`
 
 Acceptance:
-- Each scenario of the publication change spec's "One pull request,
-  described by the commit message" passes as a test.
+- Each scenario of the work change spec's "The pull request closes the
+  requests its changes name" passes as a test, and the maintained
+  publication spec's "One pull request, described by the commit message"
+  scenarios still pass.
 
 ## T-03 — Found lines are filed
 
@@ -44,8 +47,8 @@ Files:
 - `testdata/bin/gh`
 
 Acceptance:
-- Each scenario of the publication change spec's "Work found along the way
-  is filed" passes as a test.
+- Each scenario of the work change spec's "Work found along the way is
+  filed" passes as a test.
 
 ## T-04 — The work view
 
@@ -67,8 +70,10 @@ watch` may later read; `tend status [--json] <repo>...`.
 Constraints: the view is computed on each run and written nowhere.
 
 Acceptance:
-- Each scenario of the watch-and-status change spec's "What waits for
-  whom" passes as a test.
+- Each scenario of the work change spec's "One list of work", "Waiting
+  for you", "Waiting for tend, GitHub or other work", "What a line gives",
+  "The list as JSON" and "A repository whose GitHub cannot be read" passes
+  as a test.
 - `tend status <repo> <item>` behaves as before.
 
 ## T-05 — The guides show the one list
