@@ -63,7 +63,9 @@ and Grove's `claim` is no longer called.
   named commit and whose project value gives, for each change, the files
   its tasks name and whether it is approved and waits on nothing, without
   reference to Grove's own claims. That is proposed in Grove's
-  repository. Removing `grove claim` from Grove follows there.
+  repository as change 261130-3fam2
+  ([mascah/grove#210](https://github.com/mascah/grove/pull/210)).
+  Removing `grove claim` from Grove follows there.
 - Claims made with `grove claim`. tend does not read `grove/runs`.
 - A command for a person to claim a change they build by hand.
 - Several changes claimed as one attempt without a cycle.
@@ -95,11 +97,19 @@ and Grove's `claim` is no longer called.
 None must be answered before review. The first blocks the build.
 
 1. **How does tend name a commit to Grove?** The review wrote `grove
-   changes --json --at <commit>`. Grove's proposal settles the name, and
-   how its instructions, `check` and `review` on an attempt's branch read
-   at a commit. T-02 and T-03 are blocked until a Grove release has it.
+   changes --json --at <commit>`. Grove's proposal (mascah/grove#210)
+   names it with an environment variable instead: with
+   `GROVE_AT=<commit>` every Grove command but `claim` reads at that
+   commit, so tend sets it for its own reads and for each agent it
+   starts. The same proposal gives each task's `files`, each change's
+   `capabilities` and each cycle's `ready` in the JSON. Recommended: use
+   them as proposed. T-02 and T-03 are blocked until a Grove release has
+   them.
 2. **Does `/grove-implement --runner <id>` build an approved change on a
-   branch Grove did not claim?** Not tested. Recommended: one real run
+   branch Grove did not claim?** Not tested. `grove instructions
+   implement` reads no attempt record (`internal/cli/instructions.go`,
+   mascah/grove at 712fefd), so nothing suggests it would not.
+   Recommended: one real run
    settles it before T-03; if Grove needs its own claim there, removing
    that need is part of Grove's change. Decides T-03.
 3. **When is an attempt released without a person?** Recommended: when

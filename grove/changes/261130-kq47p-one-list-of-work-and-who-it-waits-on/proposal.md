@@ -61,7 +61,9 @@ that make the join possible.
 - Changing which requests intake takes or when one counts as handled.
 - A `requests` field in Grove. This change needs a Grove release that
   accepts it in a change's `.grove.yaml` and gives it in what Grove reads
-  at a commit. That is proposed in Grove's repository.
+  at a commit. That is proposed in Grove's repository as change
+  261130-3fam2
+  ([mascah/grove#210](https://github.com/mascah/grove/pull/210)).
 - Moving a Jira issue through its workflow. tend still only comments.
 - Storing work items. The view is computed on each run and kept nowhere.
 
@@ -91,8 +93,9 @@ None must be answered before review. The first blocks part of the build.
 
 1. **What does Grove call the field, and what does it hold?** The review
    proposed `requests`, a list of strings Grove does not interpret, with
-   tend writing each request's URL. Grove's proposal settles it. T-01 and
-   T-02 are blocked until a Grove release has it.
+   tend writing each request's URL. Grove's proposal (mascah/grove#210)
+   has it so, and gives it as each change's `requests` in `grove changes
+   --json`. T-01 and T-02 are blocked until a Grove release has it.
 2. **Which group does an item go in when more than one thing holds it?**
    Recommended: the first that applies of the owner, then tend, then
    GitHub, then other work. An approved pull request with running checks
