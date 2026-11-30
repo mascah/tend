@@ -21,6 +21,16 @@ evidence behind it.
    So a multiplexer stays as an optional view (open a run's session or its
    output in a pane), designed in thread 5, never as the transport.
 
+Amended by the owner on 2026-11-29, when the rewrite's third change
+proposed removing the Herdr and rex transports as 15.3 lists: "I don't
+want to remove Herdr and rex - I feel like they are UI's that I want to be
+able to use to manage things in tend. Not everything has to be coordinated
+through a comment in github and that will slow me down a lot." So Herdr and
+rex stay as a transport the person running tend can choose, headless stays
+the default, and a decision can be answered at the runner as well as on
+GitHub. Decision 2's "never as the transport" and 15.3's "Goes:
+`herdr.go`, `rex.go`, `terminal.go`" no longer hold.
+
 ### 15.2 Facts and how each was checked
 
 | Fact | Source |

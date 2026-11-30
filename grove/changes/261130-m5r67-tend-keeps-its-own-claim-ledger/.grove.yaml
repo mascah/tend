@@ -1,0 +1,6 @@
+title: "tend keeps its own claim ledger"
+created: 2026-11-30T02:40:00Z
+description: tend claims and releases attempts on tend/runs, reads Grove at a named commit, and moves no branch of the owner's.
+schema: default
+depends_on: [261130-2f9vb]
+base: 88f3c73e308d24a7a6d40d0f2c93441ea850408f

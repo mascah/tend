@@ -1,0 +1,6 @@
+title: "One list of work and who it waits on"
+created: 2026-11-30T05:20:00Z
+description: tend status joins requests, changes, attempts and pull requests into work items grouped by who each waits on; a change names its requests, its pull request closes them, and work found along the way is filed.
+schema: default
+depends_on: [261130-6mgx5]
+base: 88f3c73e308d24a7a6d40d0f2c93441ea850408f

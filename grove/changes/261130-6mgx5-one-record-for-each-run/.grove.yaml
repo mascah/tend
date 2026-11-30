@@ -1,0 +1,6 @@
+title: "One record for each run, read before tend decides and written before it acts"
+created: 2026-11-30T04:10:00Z
+description: tend's core rebuilt around one record per build or proposal run, a decision made from what it observes, decisions the owner answers on GitHub or at the runner, and no direct issue builds.
+schema: default
+depends_on: [261130-2f9vb, 261130-m5r67]
+base: 88f3c73e308d24a7a6d40d0f2c93441ea850408f

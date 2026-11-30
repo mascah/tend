@@ -4,7 +4,8 @@ Part of [the Tend and Grove design review](README.md): read that first. It
 says what is decided and which file holds which section.
 
 From a session of 2026-11-27, held in the Grove repository: what the owner
-raised, the evidence gathered, and Claude's view. Nothing here is decided.
+raised, the evidence gathered, and Claude's view. A second session on
+2026-11-29 added 20.9 and decided the thread in 20.10, which revises 20.6.
 
 ## 20. Thread 10, work as a first-class thing: opened 2026-11-27
 
@@ -211,3 +212,104 @@ after.
    writing at once, queries across repositories, or SQL dashboards?
 7. Before, with or after Tend's rewrite?
 8. Is the Beads trial of 20.6 point 5 worth a week?
+
+20.10 answers all eight.
+
+### 20.9 Second session, 2026-11-29: what had changed, and new evidence
+
+**Landed since 20.1 to 20.8 were written.**
+
+- Tend #61, released as 0.7.0 on 2026-11-27. Read from its description
+  and `decision.go`, not run: agents run headless (15.1); a failed read
+  or repeatable write is retried (section 4, gap 1); `tend watch` refuses
+  to start when the bot's token has `workflow` scope (18.7); a claim made
+  on this machine with no run folder is run (finding 2); and a decision
+  is a GitHub issue the owner answers by closing it. It is a patch on the
+  old core. The rewrite of 14.2 and the Grove contract changes are not
+  built.
+- Grove #205 to #207: the archive trimmed, and a size limit in `check`.
+  Nothing from 14.2.
+- `mascah/keyborg`: a foundation change built outside Tend and merged on
+  2026-11-28, Grove set up, and `tend/flow.yaml` with `watch: {at_once:
+  1}`. No ruleset, no open issue, and no `grove/runs` on origin (`gh` and
+  `git ls-remote`), so Tend has built nothing there.
+
+**Facts and how each was checked.** All by Claude on the MacBook.
+
+| Fact | Source |
+| --- | --- |
+| A decision is an issue opened by the bot. The answer is read from GitHub with who closed it, and a close by the bot's account is taken as no answer | Read: `decision.go:106-129` |
+| In Grove's non-test Go, only `claim.go` and `serve.go` read or write the ledger | `grep` for `grove/runs`, `inFlight` and `busy(` on Grove `712fefd` |
+| Tend's code calls Grove three ways: `changes --json` (five sites), `claim` (`attempt.go:229`) and `review` (`publication.go:320`) | `grep` on Tend `88f3c73` |
+| `grove changes --json` gives each change's `ready`, `claimable` and `state`, the `commit` it read, and each run with `in_flight`. Its `files` are the change's own documents, and each task carries only `id` and `title`: the files a task names are read by Grove and left out of the JSON (`Files … json:"-"`, Grove `internal/doc/doc.go:92`). Claude first read `files` as the planned files; that was wrong | Run in Tend's repository with the installed Grove, a build of `3cfd2ef`, and read |
+| `gh` 2.102.0 has `--add-blocked-by`, `--add-blocking`, `--parent`, `--add-sub-issue` and `--type`, and `gh issue view 54 --json blockedBy,blocking,parent,issueType,subIssuesSummary` returns those fields on `mascah/tend` | Run. Writing an edge was not tested |
+| Agents have written 8 `Found:` lines in the four projects' change folders (Tend 6, Grove 1, keyborg 1, memex 0). Grove's instructions have the agent write them and report them when it ends; no code in Grove or Tend reads them | `grep` |
+| `bd` and `dolt` are not installed | `which` |
+
+**What the evidence changed in 20.6.**
+
+- **Decisions already live in GitHub Issues, and must.** On the runner it
+  is the only store compared in 20.5 where the owner's answer is told
+  apart from the bot's. A Dolt database, a Git ref and a local file are
+  all written with the bot's credential (20.4 point 2).
+- **GitHub is the only one of those stores that ties "done" to the
+  merge**, through `Closes #<n>` in the pull request. That answers 20.4
+  point 1.
+- **20.6 point 3 is revised: task status stays on the attempt's branch.**
+  Points 4, 5 and 6 of 20.4 (status outliving an abandoned branch,
+  reviewer notes leaving the diff, Grove alone not knowing a change is
+  finished) were each made by moving it. Tend reads it at a commit.
+- **20.6 point 4 is revised: no records on a Git ref beyond the ledger.**
+  With requests and decisions in GitHub and the plan in Grove, claims and
+  releases are the only facts left to store.
+- **20.6 point 5 was wrong** that a Beads trial "costs no code": Tend
+  writing to it needs an adapter.
+
+Where each fact lives:
+
+| Fact | Lives in | State |
+| --- | --- | --- |
+| A request, and work found along the way | A GitHub or Jira issue | Exists. `Found:` lines are not yet filed as issues |
+| The agreement, the task breakdown, the file fence, `depends_on`, task status | Grove, in Git | Exists |
+| A decision waiting on the owner | A GitHub issue | Built in #61 |
+| Who has what: claim and release | The ledger on a Git ref | Exists, in Grove; release is not built |
+| Done | The merge | Needs the `requests` reference from a change to its issue (19.10) |
+
+What is missing is the model: one work item that joins these, with a
+kind and what it waits on. It is a read view. In the rewrite of 14.2 it
+is `observe` for a whole repository, where 14.3 sketched one run.
+
+### 20.10 Decided (owner, 2026-11-29)
+
+1. **No third project, no new store, no Beads-like tool, no Dolt.**
+   Owner: "agreed, lets ditch beads like tool". The work model is a read
+   view inside Tend over GitHub, Grove and the ledger. Task status, with
+   the breakdown, the file fence, the acceptance and `depends_on`, stays
+   in Grove.
+2. **The claim ledger moves from Grove to Tend.** Owner: "Yes". This
+   amends 14.2, decision 1. Of the contract changes in 14.2 and 14.4,
+   Grove keeps one: reads take a commit. The machine claim, typed
+   results, the release record, the caller's attempt ID and overlap read
+   at each attempt's claim commit are built in Tend, which computes
+   overlap from what Grove reads at a commit. For that Grove's project
+   value must also give the files each task names, which it does not
+   today (20.9). Grove loses
+   `claim` and the gates of constitution rule 10 that rest on it, in
+   place of amending rules 2 and 4. Known cost: a change built by hand
+   with `/grove-implement` records no claim unless it calls Tend.
+3. **The rewrite is next.** Claude recommended putting keyborg's first
+   requests through Tend 0.7.0 first. Owner: "No I don't need to waste
+   time, we can start rewriting".
+
+The open questions of 20.8, answered: 1, a package inside Tend; 2, claims
+and releases only; 3, the breakdown stays and so does status; 4, it does
+not arise; 5, yes; 6, none, and direction decision 10's trigger stands;
+7, with it; 8, no.
+
+Left open by this thread:
+
+- Whether Grove keeps cycles once Tend no longer needs them to group a
+  build (direction decision 13).
+- How a change built by hand records its claim.
+- Filing `Found:` lines as issues.
+- A work item's kinds, which is thread 4's question (19.10).
