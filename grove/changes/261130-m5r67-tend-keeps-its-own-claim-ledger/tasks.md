@@ -18,8 +18,8 @@ Constraints: no read or write of `grove/runs`. A lost push is read again
 and decided again, never forced.
 
 Acceptance:
-- Each scenario of the attempts change spec's "The claim ledger" passes as
-  a test.
+- Each scenario of the ledger change spec's "The claim ledger" and "One
+  claim wins" passes as a test.
 - A claim repeated with an attempt ID the ledger already holds adds no
   record and gives that record.
 
@@ -39,9 +39,10 @@ Interfaces: tend's verdict on a piece, as a sentence or nothing, used by
 T-03 and T-05. `syncTarget` is removed.
 
 Acceptance:
-- Each scenario of the attempts change spec's "What may be claimed" and
-  "tend reads Grove at a commit and moves no branch it did not make"
-  passes as a test.
+- Each scenario of the ledger change spec's "A piece is claimed only when
+  Grove holds it ready", "A piece that overlaps one in flight is not
+  claimed", "A refused claim says why", "tend names the commit Grove
+  reads" and "tend moves no branch it did not make" passes as a test.
 - The Grove release this was built against, and how tend names a commit to
   it, are recorded for the reviewer.
 
@@ -59,10 +60,10 @@ Files:
 - `scenario_test.go`
 
 Acceptance:
-- Each scenario of the attempts change spec's "A claim is recorded before
-  anything it leads to", "Attempts set up one at a time", "A refused claim
-  leaves nothing behind", "Carry on the attempt or claim the cycle" and "A
-  change in no cycle is a work item" passes as a test.
+- Each scenario of the ledger change spec's "A claim is recorded before
+  anything it leads to" and "A lost worktree is made again from the
+  attempt's branch", and of the attempts change spec's four requirements,
+  passes as a test.
 - No test stand-in or code path runs `grove claim`.
 - That `/grove-implement --runner <id>` builds on a branch Grove did not
   claim is recorded for the reviewer, with how it was checked.
@@ -86,8 +87,10 @@ Interfaces: the command `tend release <repo> <attempt ID>`, exiting 0 once
 released and 3 when the ledger holds no such attempt in flight.
 
 Acceptance:
-- Each scenario of the attempts change spec's "An attempt that ends is
-  released" passes as a test.
+- Each scenario of the ledger change spec's "An attempt that ends is
+  released", "A person releases an attempt", "A released attempt reserves
+  nothing" and "Watch starts again nothing a person closed" passes as a
+  test.
 
 ## T-05 — Watch and status give tend's verdict
 

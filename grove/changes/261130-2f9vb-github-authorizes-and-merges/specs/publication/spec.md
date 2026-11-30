@@ -10,14 +10,10 @@ and the maintained spec is reconciled.
 ### Requirement: A review for each reviewed head
 
 For each valid verdict of the attempt, oldest first, whose head is on the
-branch and that the account has not reviewed, the system shall post a
-comment review on that commit by the account giving the conclusion and
-summary, the verdict's notes, when it has any, under a heading saying they
-do not fail the head, whether a failure was judged repairable or needs a
-person's decision, the implementer's reply to a requested change, and, on
-the head of a Grove cycle, what `grove review` says merging approves; it
-shall post no review twice; and it shall set no commit status for a
-verdict and make no pull request a draft.
+branch and that the account has not reviewed, the system shall post one
+comment review on that commit by the account, saying what "What a review
+says" gives, never twice, and shall set no commit status for a verdict
+and make no pull request a draft.
 
 #### Scenario: A passing head
 
@@ -25,6 +21,31 @@ verdict and make no pull request a draft.
 - THEN the head has one comment review by the account saying the review
   passed and showing what merging approves, and no status named
   `tend/review`
+
+#### Scenario: A repair within one run
+
+- GIVEN a head failed as actionable and its repair passed in the same run
+- WHEN tend publishes
+- THEN the failed head has its own review, saying tend repairs once, the
+  repaired head has one review saying it passed, and neither has a status
+  from the account
+
+#### Scenario: A later commit that needs a decision
+
+- GIVEN a published attempt, then a new commit whose review fails with
+  `actionable` false
+- WHEN the owner runs tend again
+- THEN the new head gets a review saying a finding needs a decision, the
+  earlier head keeps its one review, and there is still one pull request,
+  which is not a draft
+
+### Requirement: What a review says
+
+The system shall give in each review the conclusion and summary; the
+verdict's notes, when it has any, under a heading saying they do not fail
+the head; whether a failure was judged repairable or needs a person's
+decision; the implementer's reply to a requested change; and, on the head
+of a Grove cycle, what `grove review` says merging approves.
 
 #### Scenario: A passing head with notes
 
@@ -39,29 +60,6 @@ verdict and make no pull request a draft.
 - GIVEN a head whose verdict has no `notes`
 - WHEN tend publishes it
 - THEN its review has no notes heading
-
-#### Scenario: A repair within one run
-
-- GIVEN a head failed as actionable and its repair passed in the same run
-- WHEN tend publishes
-- THEN the failed head has its own review, saying tend repairs once, the
-  repaired head has one review saying it passed, and neither has a status
-  from the account
-
-#### Scenario: A failed head is not made a draft
-
-- GIVEN a head that failed review with `actionable` false
-- WHEN tend publishes it
-- THEN its pull request is open and not a draft, so that an approval the
-  target requires is all it lacks
-
-#### Scenario: A later commit that needs a decision
-
-- GIVEN a published attempt, then a new commit whose review fails with
-  `actionable` false
-- WHEN the owner runs tend again
-- THEN the new head gets a review saying a finding needs a decision, the
-  earlier head keeps its one review, and there is still one pull request
 
 ## MODIFIED Requirements
 

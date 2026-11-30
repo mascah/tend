@@ -21,9 +21,8 @@ done and at issues, with their last recorded stage; open proposal pull
 requests (from `tend/issue-` or `tend/jira-`); open implementation pull
 requests (from `grove/` or `tend/build-`), marked where changes are
 requested; and requests labelled `tend`, on GitHub and in mapped Jira
-projects, with no proposal pull request in any state; reading Grove at
-origin's target as fetched, saying GitHub is not readable when `gh` fails
-there, and exiting 0.
+projects, with no proposal pull request in any state; saying GitHub is not
+readable when `gh` fails there, and exiting 0.
 
 #### Scenario: A repository with work at every stage
 
@@ -115,13 +114,6 @@ repository to do so.
 - WHEN a pass of `tend watch <repo>` runs
 - THEN its proposal pull request opens; and once a request's follow-up has
   stalled and needs a person, a further pass asks nothing more
-
-#### Scenario: A cycle marked unattended on GitHub
-
-- GIVEN a cycle marked `unattended` on origin's target, which the repository's
-  local target does not yet hold
-- WHEN a pass of `tend watch <repo>` runs
-- THEN the cycle is started, and the local target is at the commit it was at
 
 #### Scenario: A cycle marked unattended
 
@@ -252,16 +244,3 @@ shall do so within the count and before starting new pieces.
 - WHEN a pass of `tend watch <repo>` runs
 - THEN it runs nothing for that attempt
 
-#### Scenario: An attempt released since
-
-- GIVEN an attempt left with `status` saying `working`, which a person
-  released with `tend release` and whose change was claimed again
-- WHEN a pass of `tend watch <repo>` runs
-- THEN it runs nothing for the earlier attempt
-
-#### Scenario: Killed between the claim and the worktree
-
-- GIVEN a tend that was killed after its claim reached the ledger and
-  before it made a worktree
-- WHEN a pass of `tend watch <repo>` runs
-- THEN it runs the attempt again, which carries on that claim

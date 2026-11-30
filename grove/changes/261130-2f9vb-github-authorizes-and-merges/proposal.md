@@ -159,6 +159,5 @@ the change specs and tasks follow.
 - Requirements: [specs/credentials/spec.md](specs/credentials/spec.md),
   [landing](specs/landing/spec.md),
   [publication](specs/publication/spec.md), [flows](specs/flows/spec.md),
-  [intake](specs/intake/spec.md),
-  [watch-and-status](specs/watch-and-status/spec.md)
+  [intake](specs/intake/spec.md)
 - Tasks: [tasks.md](tasks.md)

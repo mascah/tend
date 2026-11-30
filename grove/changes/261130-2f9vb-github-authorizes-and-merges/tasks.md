@@ -21,10 +21,9 @@ Constraints: tend makes no merge call of its own. The push of a merge of
 the target is never forced.
 
 Acceptance:
-- Each scenario of the landing change spec's "Land only an open pull
-  request", "GitHub merges the pull request", "A candidate that waits for
-  approval holds up no other", "The verdict carries across a clean merge"
-  and "Checks decide" passes as a test.
+- Each scenario of the landing change spec passes as a test, but for
+  those of "A person's approval is an outcome of publishing" and "Watch
+  runs again a candidate that waited for approval", which are T-02's.
 - The maintained landing spec's "One landing at a time" and "The target is
   merged in" scenarios still pass.
 - No test or code path sets a `tend/review` status or reads a protected
@@ -48,13 +47,14 @@ Interfaces: `approved` reads the pull request's review decision.
 `requested` only. `preflight` reads each account `gh` holds.
 
 Acceptance:
-- Each scenario of the publication change spec's "A review for each
-  reviewed head", "Publish only to listed origins, as their account" and
-  "Checks are waited for before a person is asked" passes as a test.
+- Each scenario of the publication change spec's four requirements
+  passes as a test.
 - Each scenario of the landing change spec's "A person's approval is an
   outcome of publishing" passes as a test.
-- Each scenario of the watch-and-status change spec's "Watch runs an
-  approved attempt again" passes as a test.
+- Each scenario of the landing change spec's "Watch runs again a
+  candidate that waited for approval" passes as a test, and the maintained
+  watch-and-status spec's "Watch runs an approved attempt again" scenarios
+  still pass.
 - Each scenario of the credentials change spec's "Watch refuses a runner
   that holds an administrator's token" passes as a test.
 - The maintained publication spec's "Requested changes are acted on once"

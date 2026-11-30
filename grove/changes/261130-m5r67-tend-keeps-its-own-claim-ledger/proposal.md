@@ -142,6 +142,7 @@ None must be answered before review. The first blocks the build.
 
 ## Related documents
 
-- Requirements: [attempts](specs/attempts/spec.md),
+- Requirements: [ledger](specs/ledger/spec.md),
+  [attempts](specs/attempts/spec.md),
   [watch-and-status](specs/watch-and-status/spec.md)
 - Tasks: [tasks.md](tasks.md)
