@@ -1,0 +1,5 @@
+title: "GitHub authorizes and merges; tend only asks it to"
+created: 2026-11-30T01:57:54Z
+description: tend posts no tend/review status, holds no protected paths, reads approval as GitHub's review decision, and lands by auto-merge.
+schema: default
+base: 88f3c73e308d24a7a6d40d0f2c93441ea850408f
