@@ -10,8 +10,7 @@ maintained spec is reconciled.
 ### Requirement: One repair
 
 When the head's verdict is a failure marked actionable and the attempt has
-asked no repair, the system shall record the ask and the reviewed head in
-the run's record just before prompting the implementer once with the
+asked no repair, the system shall record the repair and its head in its record just before prompting the implementer once with the
 verdict's findings, stop for a person if no commit follows, and have the new
 head reviewed; it shall ask no second repair in the attempt, and a failure
 that is not actionable, or that remains after the repair, shall exit 0 with
@@ -34,10 +33,8 @@ that verdict for a person to decide.
 
 The system shall count a verdict only when its file is valid JSON naming
 the head it is for, with `conclusion` `success` or `failure`, `actionable`
-a boolean, `summary` a string, and `notes`, where present, a string, and,
-once tend has accepted it, only while the file has the hash the record
-holds, as the flows spec's "A step prompts once and its result is checked"
-says; and if the reviewer settles without writing a valid verdict, it shall
+a boolean, `summary` a string, and `notes`, where present, a string, and, once accepted, only while its file has the hash the record
+holds; and if the reviewer settles without writing a valid verdict, it shall
 stop for a person, naming the reviewer.
 
 #### Scenario: An accepted verdict that now names another head
@@ -75,12 +72,12 @@ stop for a person, naming the reviewer.
 
 ### Requirement: An uncertain repair goes to a person
 
-If the record holds a repair asked at the head under review, no commit has
+If the record's repair names the head under review, no commit has
 followed and the implementer is there and not working, then the system
 shall stop for a person on every run, saying the repair's outcome is
-unknown, until a person commits a fix or answers the run's decision to
-carry on, which has the repair asked once more; an implementer that is gone
-shall be asked the repair once more in a new session, as the flows spec's
+unknown, until a person commits a fix or answers its decision,
+which has the repair asked once more; an implementer that is gone
+shall be asked the repair once more, as the flows spec's
 "Any step recovers without being prompted twice" says; an implementer still
 working on the repair shall be waited for; and a repair refused before its
 prompt went, as by a blocked implementer, shall leave the repair unused.

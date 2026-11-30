@@ -39,12 +39,9 @@ the same either way.
 ### Requirement: A headless agent's turn
 
 When it prompts a headless agent, the system shall start one process of the
-agent's harness, detached so that it outlives a killed tend, with the prompt
-on its standard input, starting the agent's session on its first turn and
-resuming that session on each later one; it shall keep each turn's prompt
-and output under `TEND_STATE/agents/<name>/`; it shall hold the agent
-working while that process runs and gone once it has ended; and it shall
-make the agent's worktree with Git under `TEND_STATE/worktrees/`.
+agent's harness, detached so that it outlives a killed tend, with the
+prompt on its standard input, starting the agent's session on its first
+turn and resuming that session on each later one.
 
 #### Scenario: tend is killed mid-turn
 
@@ -52,14 +49,6 @@ make the agent's worktree with Git under `TEND_STATE/worktrees/`.
 - WHEN the owner runs tend again
 - THEN tend waits for that same process, the implementer was prompted once
   in all, and the head is reviewed
-
-#### Scenario: A second prompt to the same agent
-
-- GIVEN a headless implementer whose first turn ended, and a repair asked
-  of it
-- WHEN tend prompts the repair
-- THEN the new process resumes the implementer's session, and
-  `TEND_STATE/agents/impl-<attempt>/` holds both turns' prompts and output
 
 #### Scenario: A turn that ended with nothing
 
@@ -69,30 +58,34 @@ make the agent's worktree with Git under `TEND_STATE/worktrees/`.
   "Any step recovers without being prompted twice" says of an agent that is
   gone
 
-## MODIFIED Requirements
+### Requirement: What a headless turn leaves
 
-### Requirement: Telling a person
+The system shall keep each headless turn's prompt and output under
+`TEND_STATE/agents/<name>/`, hold the agent working while its process runs
+and gone once it has ended, and make the agent's worktree with Git under
+`TEND_STATE/worktrees/`.
 
-When tend stops for a person or finishes an attempt, the system shall tell
-them through the terminal it runs its agents in: under Herdr a notification
-titled `tend <item> needs you` with the reason, or `tend <item>:
-<conclusion>` saying the branch or pull request is ready; under rex by
-reporting tend's own state, `blocked` or `done` with that message, to the
-terminal tend runs in; and headless, on standard error only, the decisions
-spec's issue being what reaches the owner.
+#### Scenario: A second prompt to the same agent
 
-#### Scenario: A stop under Herdr
+- GIVEN a headless implementer whose first turn ended, and a repair asked
+  of it
+- WHEN tend prompts the repair
+- THEN the new process resumes the implementer's session, and
+  `TEND_STATE/agents/impl-<attempt>/` holds both turns' prompts and output
 
-- GIVEN tend under Herdr stops because the implementer left no commit
-- WHEN it exits 3
-- THEN Herdr shows a notification `tend <item> needs you` whose body says
-  the implementer left no commit
+
+### Requirement: A headless stop tells no terminal
+
+Where tend runs its agents headless, the system shall tell a person of a
+stop or a finished attempt on standard error only, the decisions spec's
+issue being what reaches the owner.
 
 #### Scenario: A stop headless
 
 - GIVEN tend running headless stops because the implementer left no commit
 - WHEN it exits 3
 - THEN standard error says so, and no terminal is asked anything
+
 
 ## REMOVED Requirements
 

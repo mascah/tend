@@ -14,12 +14,11 @@ intake folder it means that run folder.
 
 ### Requirement: A request no proposal can come from
 
-If the drafter commits nothing and writes why to `declined` in the draft's
-run folder, then the system shall comment that reason on the request once,
+If the drafter commits nothing and writes why to `declined` in its run folder, then the system shall comment that reason on the request once,
 as the account on GitHub, with a marker it finds the comment by again; take
-the `tend` label off; end the run as declined in its record; and remove the
+the `tend` label off; record the run as declined; and remove the
 worktree with its branch; so a later pass leaves the request until a person
-labels it again, when it is drafted afresh in a new run.
+labels it again, when it is drafted afresh.
 
 #### Scenario: A GitHub request declined
 
@@ -48,9 +47,8 @@ labels it again, when it is drafted afresh in a new run.
 
 ### Requirement: Finish an interrupted handoff
 
-When a draft's record names a pull request and the handoff is not finished,
-which the system reads from GitHub and Jira and not from a mark of its own,
-the next `tend propose` shall finish it before taking new requests, whatever
+When a draft's record names a pull request whose handoff GitHub and Jira
+show unfinished, the next `tend propose` shall finish it before taking new requests, whatever
 the cap, the request's label or its state: post the summary review if the
 account has none on the head, and comment the pull request's URL on a Jira
 issue once, found by that URL in its comments.

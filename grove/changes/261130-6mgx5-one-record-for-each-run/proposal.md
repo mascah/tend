@@ -165,7 +165,8 @@ None must be answered before review.
 
 ## Related documents
 
-- Requirements: [attempts](specs/attempts/spec.md),
+- Requirements: [record](specs/record/spec.md),
+  [attempts](specs/attempts/spec.md),
   [flows](specs/flows/spec.md), [decisions](specs/decisions/spec.md),
   [terminals](specs/terminals/spec.md),
   [work-items](specs/work-items/spec.md), [intake](specs/intake/spec.md),

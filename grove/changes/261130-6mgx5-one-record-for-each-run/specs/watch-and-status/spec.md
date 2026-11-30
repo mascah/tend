@@ -16,13 +16,11 @@ Where an unchanged requirement says an attempt's `status` says `working`,
 When a person runs `tend status <repo> <item>`, the system shall print the
 newest attempt at it, as `attempt <id> of <item>: <branch> in <checkout>`;
 then `tend is on it: <lock line>` when a tend holds the lock for that item
-in that repository; then, reading the attempt's record and what Git, GitHub
-and Grove now say, a line `<kind>: <what>`, where kind is `working`,
-`needs-you` or `done`, and `next: <what tend would do if run now>`, decided
-as a run would decide it and acting on nothing; and if it could not read
-one of them, it shall say which and print what the record alone gives; with
-no attempt it shall print `no attempt at <item>`; taking no lock, prompting
-no one, writing nothing and exiting 0.
+in that repository; then, from the attempt's record and what Git, GitHub
+and Grove now say, `<kind>: <what>`, kind being `working`, `needs-you` or
+`done`, and `next:` with what a run would do now; saying which of them it
+could not read; with no attempt it shall print `no attempt at <item>`;
+taking no lock, prompting no one, writing nothing and exiting 0.
 
 #### Scenario: While tend runs
 
@@ -46,34 +44,18 @@ no one, writing nothing and exiting 0.
 - WHEN a person runs `tend status <repo> 261114-k0000`
 - THEN `next:` says a person reviews `https://…` the pull request
 
-#### Scenario: The same answer as a run
-
-- GIVEN a published attempt on whose head a collaborator requested changes
-- WHEN a person runs `tend status <repo> <item>`, then runs tend on it
-- THEN status said tend would ask the implementer for the requested
-  changes, prompted no one and left the record as it was, and the run asks
-  the implementer
-
-#### Scenario: A decision is open
-
-- GIVEN an attempt that stopped with a decision open
-- WHEN a person runs `tend status <repo> <item>`
-- THEN it prints `needs-you:` with the question, the issue's URL and the
-  two ways to answer
-
 ### Requirement: What waits for whom
 
-When a person runs `tend status <repo>` without a work item, the system shall
-print, each under its heading: decisions waiting for the owner, each with
-its item, question and issue; approved changes in no cycle, each with tend's
-verdict on whether it would claim it; cycles not done, with that verdict;
-this runner's attempts in that repository at cycles and changes not done,
-with what `tend status` gives for each; open proposal pull requests (from
+When a person runs `tend status <repo>` without a work item, the system
+shall print, each under its heading: approved changes in no cycle, each
+with tend's verdict on whether it would claim it; cycles not done, with
+that verdict; this runner's attempts in that repository at cycles and
+changes not done, with their status; open proposal pull requests (from
 `tend/issue-` or `tend/jira-`); open implementation pull requests (from
-`grove/`), marked where changes are requested; and requests labelled `tend`,
-on GitHub and in mapped Jira projects, with no proposal pull request in any
-state; reading Grove at origin's target as fetched, saying GitHub is not
-readable when `gh` fails there, and exiting 0.
+`grove/`), marked where changes are requested; and requests labelled
+`tend`, on GitHub and in mapped Jira projects, with no proposal pull
+request in any state; saying GitHub is not readable when `gh` fails there,
+and exiting 0.
 
 #### Scenario: A repository with work at every stage
 
@@ -87,15 +69,6 @@ readable when `gh` fails there, and exiting 0.
   `Propose a thing` under "Proposals to review", `Add the file` with
   "changes requested" under "Implementations to review", and `#2 Request 2`
   but not `#1` under "Requests waiting for tend propose"
-
-#### Scenario: Decisions come first
-
-- GIVEN an attempt and a proposal draft that each stopped with a decision
-  open, and an attempt that reached a verdict
-- WHEN a person runs `tend status <repo>`
-- THEN the first heading is "Waiting for you", with two lines, each naming
-  its item, its question and its issue, and the third attempt is not under
-  it
 
 #### Scenario: A change that waits
 
@@ -129,18 +102,15 @@ readable when `gh` fails there, and exiting 0.
 
 ### Requirement: Watch acts on a person's behalf
 
-While `tend watch [<repo>...]` runs, the system shall, every `WATCH_SECONDS`
-(default 300), read the answer to each open decision of each repository
-given and act on it as the decisions spec says; run `tend propose` on each
-repository given, a draft that waits on a decision being left alone and
-holding up no other; then start on each repository given the oldest cycle
-that tend would claim and whose plan, on origin's target as fetched, marks
-it `unattended`, saying so; run tend again on each attempt whose pull
-request is open with a change request on its head, from a person with write
-access as the publication spec's "Requested changes are acted on once" says,
-that tend has not answered, unless the attempt needs a person, saying which
-pull request it acts on; and run again, on its next pass, a run that exited
-5. It shall move no local branch of a repository to do so.
+While `tend watch [<repo>...]` runs, the system shall, every
+`WATCH_SECONDS` (default 300), act on the answer to each open decision; run
+`tend propose` on each repository given; then start on each repository
+given the oldest cycle that tend would claim and whose plan, on origin's
+target as fetched, marks it `unattended`, saying so; and run tend again on
+each attempt whose pull request is open with a change request on its head,
+as the publication spec's "Requested changes are acted on once" says, that
+tend has not answered, unless the attempt needs a person, saying which pull
+request it acts on. It shall move no local branch of a repository to do so.
 
 #### Scenario: Changes requested
 
@@ -178,13 +148,6 @@ pull request it acts on; and run again, on its next pass, a run that exited
 - THEN #1 has a decision open and is asked nothing more, and #2's proposal
   pull request opens
 
-#### Scenario: A cycle marked unattended on GitHub
-
-- GIVEN a cycle marked `unattended` on origin's target, which the repository's
-  local target does not yet hold
-- WHEN a pass of `tend watch <repo>` runs
-- THEN the cycle is started, and the local target is at the commit it was at
-
 #### Scenario: A cycle marked unattended
 
 - GIVEN a repository whose only cycle is not marked `unattended`
@@ -193,12 +156,6 @@ pull request it acts on; and run again, on its next pass, a run that exited
 - THEN the first starts nothing; the second says it is starting the cycle,
   which is claimed, built and reviewed; the third starts nothing, as the
   cycle is in flight
-
-#### Scenario: GitHub was down
-
-- GIVEN an attempt whose run exited 5 because GitHub could not be read
-- WHEN GitHub answers again and a pass of `tend watch` runs
-- THEN the pass runs the attempt again, and no decision was opened for it
 
 ### Requirement: Tidying leaves what a tend is on
 
@@ -231,9 +188,8 @@ person updates the branch from the target on GitHub, and each
 attempt's worktree with no pull request whose Grove cycle is done and whose
 head the target holds, each with its local branch and its agents' place,
 when it holds no uncommitted files, no worktree is inside it and its
-implementer is not working, and otherwise leave it and say why; a declined
-request's worktree shall go at once; and it shall record in each such run's
-record how the run ended.
+implementer is not working, and otherwise leave it and say why; and a declined
+request's worktree shall go at once.
 
 #### Scenario: A merged attempt and an open proposal
 
@@ -249,12 +205,6 @@ record how the run ended.
 - WHEN `tend propose` runs
 - THEN the worktree stays and tend says it has uncommitted files; once the
   file is gone, the next pass removes it
-
-#### Scenario: Watch stops looking at a finished run
-
-- GIVEN an attempt whose record says it ended merged
-- WHEN a pass of `tend watch` runs
-- THEN it makes no call to GitHub for that attempt
 
 #### Scenario: The cycle landed some other way
 

@@ -11,8 +11,7 @@ reconciled.
 ### Requirement: Requested changes are acted on once
 
 When the newest review on the open pull request's head by a person with write
-access requests changes, the system shall record the ask, with the review's
-ID, in the run's record just before giving the implementer the review's body
+access requests changes, the system shall record the review's ID in its record just before giving the implementer the review's body
 and line comments once, then have the new head reviewed and published, the
 head's review quoting the implementer's reply; and it shall not act on a
 request on an older head, on a merged or closed pull request, on plain
@@ -56,11 +55,10 @@ gives the author association owner, member or collaborator.
 
 If the implementer commits nothing for a requested change but writes its
 reply, then the system shall post the reply once as a comment on the pull
-request by the account, saying tend will not ask again, finding on GitHub
-and not from a mark of its own that it has, review nothing again and exit 0;
+request by the account, saying tend will not ask again, never twice, review nothing again and exit 0;
 if it neither commits nor replies and is there and not working, the system
-shall stop for a person on every run until a person commits or answers the
-run's decision to carry on, which has the request asked once more; and if it
+shall stop for a person on every run until a person commits or answers its
+decision, which has the request asked once more; and if it
 neither commits nor replies and is gone, the system shall ask the request
 once more, as the flows spec's "Any step recovers without being prompted
 twice" says.

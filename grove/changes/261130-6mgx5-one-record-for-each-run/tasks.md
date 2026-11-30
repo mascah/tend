@@ -17,8 +17,10 @@ Constraints: the record holds nothing Git, GitHub, Grove or an agent's
 session can be asked again.
 
 Acceptance:
-- Each scenario of the attempts change spec's "One record for each run"
-  and "The record can be rebuilt" passes as a test.
+- Each scenario of the record change spec's "One record for each run",
+  "The record holds what tend did", "The record stores nothing that can be
+  asked again", "The record can be rebuilt" and "A rebuilt record holds its
+  limits as used" passes as a test.
 
 ## T-02 — Read, decide, act
 
@@ -57,9 +59,10 @@ reads a file, and a test checks that. `stop()` exits from no place but
 `main`.
 
 Acceptance:
-- Each scenario of the attempts change spec's "A read that fails is tried
-  again", "Exit statuses", "Run files stay out of the candidate" and "New
-  work starts from origin's target" passes as a test.
+- Each scenario of the record change spec's "A read that fails is tried
+  again", "A read that keeps failing ends the run" and "A refusal is not a
+  failed read", and of the attempts change spec's three requirements,
+  passes as a test.
 - Each scenario of the review change spec's three requirements, and of
   the publication change spec's two requirements, passes as a test.
 - Tests of `decide` cover each action without starting a process.
@@ -81,8 +84,10 @@ Files:
 - `status.go`
 
 Acceptance:
-- Each scenario of the flows change spec's four requirements passes as a
-  test.
+- Each scenario of the flows change spec's three requirements, and of the
+  record change spec's "A run keeps the flow it began under", "A result
+  counts only if written after its ask", "An accepted result is fixed" and
+  "Status says when the target's flow has changed", passes as a test.
 - `tend flow <repo>` still prints the flows a new run would begin under.
 
 ## T-04 — Decisions the owner answers on GitHub or at the runner
@@ -101,9 +106,8 @@ Interfaces: the command `tend answer <repo> <item> go|leave`, exiting 0
 once answered and 3 when no decision is open for the item.
 
 Acceptance:
-- Each scenario of the decisions change spec's three requirements passes
+- Each scenario of the decisions change spec's seven requirements passes
   as a test.
-- The flows change spec's scenario "The owner has it asked again" passes.
 
 ## T-05 — Proposal drafts on the same record
 
@@ -140,8 +144,10 @@ Files:
 - `worktree_test.go`
 
 Acceptance:
-- Each scenario of the watch-and-status change spec's five requirements
-  passes as a test.
+- Each scenario of the watch-and-status change spec's five requirements,
+  and of the record change spec's "Status decides as a run would", "Watch
+  runs again a run that could not read" and "A finished run says how it
+  ended", passes as a test.
 
 ## T-07 — Headless by default, and no direct issue builds
 
@@ -163,9 +169,9 @@ Files:
 - `flows/build.yaml`
 
 Acceptance:
-- Each scenario of the terminals change spec's "Headless unless a terminal
-  is chosen", "A headless agent's turn" and "Telling a person" passes as a
-  test.
+- Each scenario of the terminals change spec's four requirements passes
+  as a test, and the maintained terminals spec's "Telling a person"
+  scenarios still pass.
 - The attempts change spec's scenario "An issue named" passes.
 - No code path reads the `tend-build` label or makes a `tend/build-`
   branch.
