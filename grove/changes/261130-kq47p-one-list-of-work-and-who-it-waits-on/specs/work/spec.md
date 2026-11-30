@@ -81,9 +81,9 @@ storing nothing and exiting 0.
 
 The system shall put under "Waiting for you" an item with an open decision;
 a proposal's pull request to merge; an implementation's pull request that
-lacks a required approval, has changes requested that tend has left, or is
-approved with its checks passed where nothing will merge it; a run the
-owner answered to leave; or a request whose proposal was closed unmerged.
+lacks a required approval, has requested changes tend has left, or is
+approved with checks passed where nothing will merge it; a run the owner
+answered to leave; or a request whose proposal was closed.
 
 #### Scenario: Decisions come first
 
