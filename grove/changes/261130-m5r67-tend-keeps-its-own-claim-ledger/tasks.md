@@ -82,6 +82,8 @@ Files:
 - `ledger_test.go`
 - `watch.go`
 - `watch_test.go`
+- `publication.go`
+- `publication_test.go`
 
 Interfaces: the command `tend release <repo> <attempt ID>`, exiting 0 once
 released and 3 when the ledger holds no such attempt in flight.
@@ -89,8 +91,8 @@ released and 3 when the ledger holds no such attempt in flight.
 Acceptance:
 - Each scenario of the ledger change spec's "An attempt that ends is
   released", "A person releases an attempt", "A released attempt reserves
-  nothing" and "Watch starts again nothing a person closed" passes as a
-  test.
+  nothing", "A released attempt publishes nothing more" and "Watch starts
+  again nothing a person closed" passes as a test.
 
 ## T-05 — Watch and status give tend's verdict
 

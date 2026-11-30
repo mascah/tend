@@ -56,7 +56,7 @@ Acceptance:
   watch-and-status spec's "Watch runs an approved attempt again" scenarios
   still pass.
 - Each scenario of the credentials change spec's "Watch refuses a runner
-  that holds an administrator's token" passes as a test.
+  that holds another account's token" passes as a test.
 - The maintained publication spec's "Requested changes are acted on once"
   scenarios still pass.
 - What GitHub's review decision reads where the target requires no

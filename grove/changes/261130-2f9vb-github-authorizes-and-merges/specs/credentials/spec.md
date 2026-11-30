@@ -7,17 +7,17 @@ implemented and the maintained spec is written.
 
 The publishing account is the one the publication spec names. An account
 administers a repository when GitHub gives it the permission `admin`
-there, which lets it bypass the target's rules.
+there, which lets it bypass the target's rules. Any other account with
+write access can approve the publishing account's pull request.
 
 ## ADDED Requirements
 
-### Requirement: Watch refuses a runner that holds an administrator's token
+### Requirement: Watch refuses a runner that holds another account's token
 
 When `tend watch` starts with a repository whose origin is listed for
-publishing, and `gh` on the runner holds a token of an account that
-administers that repository, the system shall start nothing, say which
-account and that a runner left unattended holds the publishing account's
-token alone, and exit 3.
+publishing, and `gh` on the runner holds a token of any account but the
+publishing one, or the publishing account administers that repository, the
+system shall start nothing, say which account and why, and exit 3.
 
 #### Scenario: The owner signed in beside the bot
 
@@ -26,9 +26,17 @@ token alone, and exit 3.
 - WHEN `tend watch <repo>` starts
 - THEN tend exits 3 naming `owner`, and starts no agent and no pass
 
+#### Scenario: A teammate signed in beside the bot
+
+- GIVEN `gh` holds a token for `the-bot` and one for `mate`, which has
+  write access and could approve a pull request
+- WHEN `tend watch <repo>` starts
+- THEN tend exits 3 naming `mate`
+
 #### Scenario: The bot alone
 
-- GIVEN `gh` holds a token for `the-bot` and for no other account
+- GIVEN `gh` holds a token for `the-bot`, which has write access, and for
+  no other account
 - WHEN `tend watch <repo>` starts
 - THEN its passes run
 
@@ -37,7 +45,7 @@ token alone, and exit 3.
 - GIVEN `gh` holds only `the-bot`'s token, and `the-bot` administers the
   repository
 - WHEN `tend watch <repo>` starts
-- THEN tend exits 3 naming `the-bot`
+- THEN tend exits 3 saying `the-bot` administers the repository
 
 #### Scenario: An origin not listed
 
@@ -51,6 +59,7 @@ token alone, and exit 3.
 - GIVEN `gh` holds the owner's token beside the bot's
 - WHEN the owner runs `tend <repo> <item>`
 - THEN tend runs the attempt as before
+
 
 ## Observed current behavior
 

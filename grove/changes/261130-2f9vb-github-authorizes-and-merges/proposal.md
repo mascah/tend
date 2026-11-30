@@ -58,7 +58,8 @@ GitHub, which the owner sets, and tend only asks GitHub to merge.
 - `tend watch` running again an attempt that waited at `land` for an
   approval.
 - `tend watch` refusing to start on a runner where `gh` holds a token of
-  an account that administers the repository.
+  any account but the publishing one, or where that account administers
+  the repository.
 - `publish` no longer making a failed head's pull request a draft.
 - The guides, the README and tend's own flow file where this makes them
   false, and the ruleset in `guide/setup.md`.
@@ -108,8 +109,11 @@ GitHub, which the owner sets, and tend only asks GitHub to merge.
   The first draft of this change left it out; a review on 2026-11-29 found
   that, and the owner answered "ok", adding: "I am not worried about
   backwards compatability with tend if that matters, I'm currently the
-  only person using it." Reason: an agent that can read an administrator's
-  token can approve or bypass, whatever the rule says.
+  only person using it." A second review round found that a token with
+  only write access approves as well as an administrator's, so the
+  refusal covers any account but the publishing one; the owner: "ok".
+  Reason: an agent that can read another account's token can approve or
+  bypass, whatever the rule says.
 - **Accepted from that review (the owner: "ok"):** only the target's rules
   hold a merge back, so a check that must block is required there; a
   candidate behind the target and not approved is asked of GitHub without

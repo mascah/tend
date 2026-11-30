@@ -98,7 +98,10 @@ and Grove's `claim` is no longer called.
     or whose changes are archived, so a runner that is away holds up no
     one; each tidies only its own worktrees.
   - `tend release` refuses an attempt whose pull request is open, or that
-    a tend or an agent on this runner is working on.
+    a tend or an agent on this runner is working on. It does not refuse
+    another runner's attempt, which is how a runner that died is recovered
+    from; a running tend reads the ledger before it publishes and stops if
+    its attempt was released.
   - An attempt's agents read Grove at its claim commit.
   - A worktree made again keeps the attempt's local branch where it
     exists.

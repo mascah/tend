@@ -96,6 +96,9 @@ that make the join possible.
   - An item is done once its changes are archived, whether or not GitHub
     closed the issue: GitHub closes one only at a merge into the default
     branch, with closing from pull requests left on.
+  - tend closes a request that is still open once every change naming it
+    is archived: two pull requests opened before either merged both say
+    `Refs`, and a target that is not the default branch closes nothing.
 
 ## Open questions
 

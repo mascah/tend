@@ -27,11 +27,14 @@ Files:
 - `publication.go`
 - `publication_test.go`
 - `attempt.go`
+- `worktree.go`
+- `worktree_test.go`
 - `flows/prompts/implement-grove.md`
 
 Acceptance:
 - Each scenario of the work change spec's "The pull request closes the
-  requests its changes name" passes as a test, and the maintained
+  requests its changes name" and "tend closes a request once its changes
+  are archived" passes as a test, and the maintained
   publication spec's "One pull request, described by the commit message"
   scenarios still pass.
 
@@ -95,10 +98,10 @@ Acceptance:
 - `guide/commands.md` gives `tend status [--json] <repo>...` and the JSON
   fields the spec names.
 - `guide/glossary.md` defines a work item.
-- `guide/concepts/publication.md` says GitHub closes a request only at a
-  merge into the repository's default branch, with closing issues from
-  pull requests left on, and that a request several changes name closes
-  with the last of them.
+- `guide/concepts/publication.md` says GitHub closes a request at a merge
+  into the repository's default branch, with closing issues from pull
+  requests left on, and that tend closes one GitHub left open once every
+  change that names it is archived.
 - No guide or README sentence describes the per-kind headings this change
   removes, or says a person closes a request after its change lands
   without that condition.

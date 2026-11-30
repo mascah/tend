@@ -233,6 +233,35 @@ target, names it too.
 - THEN A's description ends `Refs #5` and B's ends `Closes #5`
 
 
+### Requirement: tend closes a request once its changes are archived
+
+When it tidies, the system shall close, as the publishing account and once,
+with a comment naming the changes, each open issue of the repository that
+changes archived on the target name under `requests` and that no change not
+archived names.
+
+#### Scenario: Both pull requests opened before either merged
+
+- GIVEN changes A and B that both name issue #5, whose pull requests both
+  say `Refs #5` and are both merged
+- WHEN tend next runs on the repository
+- THEN issue #5 is closed by the account with a comment naming A and B, and
+  a later run comments nothing more
+
+#### Scenario: A target that is not the default branch
+
+- GIVEN a change archived on a target that is not the repository's default
+  branch, whose request #6 GitHub left open
+- WHEN tend next runs on the repository
+- THEN issue #6 is closed by the account
+
+#### Scenario: A change still open
+
+- GIVEN issue #7, named by archived change A and by change B, not archived
+- WHEN tend next runs on the repository
+- THEN issue #7 stays open
+
+
 ### Requirement: Work found along the way is filed
 
 When it publishes a head, the system shall open, as the account, one

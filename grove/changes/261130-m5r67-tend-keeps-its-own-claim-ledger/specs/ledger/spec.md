@@ -212,6 +212,22 @@ shall claim a new attempt.
 - WHEN a pass of `tend watch <repo>` runs
 - THEN it runs nothing for the earlier attempt
 
+### Requirement: A released attempt publishes nothing more
+
+Before it publishes a head or asks GitHub to merge, the system shall read
+the ledger, and if the attempt it is running was released it shall publish
+nothing, say that it was released, and stop for a person.
+
+#### Scenario: Released from another runner
+
+- GIVEN an attempt this runner's tend is building, with no pull request,
+  which a person releases from another runner, where a new attempt at its
+  piece is then claimed
+- WHEN the implementer's turn ends on this runner
+- THEN tend pushes no branch and opens no pull request, and exits 3 saying
+  its attempt was released
+
+
 ### Requirement: Watch starts again nothing a person closed
 
 While `tend watch` runs, the system shall start by itself no piece whose
